@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Loja Reyzim — objetos que deixam seu dia mais bonito." />
+  <title>Loja Reyzim — Curadoria para o seu dia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">Frete grátis nas compras acima de R$ 199 <span>✦</span> Pagamento seguro</div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Loja Reyzim, início"><span class="brand-mark">r</span><span>reyzim<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#colecao">Coleção</a><a href="#sobre">Sobre nós</a><a href="#diario">Diário</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Abrir busca">⌕</button>
+      <button class="cart-button" id="cartToggle" aria-label="Abrir carrinho">Carrinho <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Curadoria Reyzim / 2026</p>
+        <h1 id="hero-title">Pequenos objetos.<br><em>Grandes momentos.</em></h1>
+        <p class="hero-text">Design cotidiano para quem gosta de viver com intenção. Peças bonitas, úteis e feitas para ficar.</p>
+        <a class="primary-button" href="#colecao">Explorar coleção <span>↗</span></a>
+        <div class="hero-note"><span class="note-line"></span><span>Escolhas conscientes para uma rotina mais leve.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Composição abstrata com produtos da coleção">
+        <div class="sun-shape"></div><div class="hero-orb orb-large"></div><div class="hero-orb orb-small"></div>
+        <div class="hero-card"><span>OBJETOS<br>PARA VIVER</span><strong>04</strong></div>
+        <div class="hero-label">Série essencial<br><b>01 — 04</b></div>
+      </div>
+    </section>
+
+    <section class="trust-row" aria-label="Benefícios da loja">
+      <div><span>✦</span><strong>Envio cuidadoso</strong><small>Embalagens que protegem</small></div>
+      <div><span>↻</span><strong>Troca fácil</strong><small>Até 30 dias para decidir</small></div>
+      <div><span>◌</span><strong>Feito para durar</strong><small>Materiais escolhidos a dedo</small></div>
+    </section>
+
+    <section class="collection" id="colecao" aria-labelledby="collection-title">
+      <div class="section-heading"><div><p class="eyebrow">A vitrine</p><h2 id="collection-title">Escolhidos para você</h2></div><p class="section-intro">Uma seleção enxuta de peças que unem forma, função e personalidade.</p></div>
+      <div class="toolbar"><div class="categories" id="categories"><button class="category active" data-category="Todos">Todos</button><button class="category" data-category="Casa">Casa</button><button class="category" data-category="Acessórios">Acessórios</button><button class="category" data-category="Bem-estar">Bem-estar</button></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar na coleção" aria-label="Buscar na coleção"></label></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>Nada por aqui ainda</h3><p>Tente outra busca ou escolha uma categoria diferente.</p></div>
+    </section>
+
+    <section class="editorial" id="sobre"><div class="editorial-art"><div class="editorial-stamp">desde<br><b>2024</b></div><div class="editorial-circle"></div><div class="editorial-caption">Texturas calmas.<br>Ideias vivas.</div></div><div class="editorial-copy"><p class="eyebrow">Manifesto Reyzim</p><h2>Comprar menos.<br><em>Escolher melhor.</em></h2><p>O que entra na sua casa e na sua rotina deve ter um motivo para estar ali. A Reyzim nasceu para encontrar essas peças: simples à primeira vista, especiais no uso.</p><a class="text-link" href="#diario">Conheça nosso diário <span>→</span></a></div></section>
+
+    <section class="newsletter" id="diario"><div><p class="eyebrow">O Diário Reyzim</p><h2>Ideias bonitas para<br>o seu próximo dia.</h2></div><form id="newsletterForm"><label for="email">Receba novidades e histórias da coleção.</label><div class="email-row"><input id="email" type="email" placeholder="seu@email.com" required><button class="primary-button" type="submit">Assinar <span>↗</span></button></div><p class="form-feedback" id="formFeedback" role="status"></p></form></section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">Sua seleção</p><h2>Carrinho</h2></div><button class="close-button" id="cartClose" aria-label="Fechar carrinho">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><div class="empty-icon">✦</div><p>Seu carrinho está vazio.</p><a href="#colecao" id="emptyLink">Descobrir produtos</a></div><div class="cart-footer" id="cartFooter"><div><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div><button class="primary-button checkout-button" id="checkoutButton">Finalizar compra <span>↗</span></button><small>Você será direcionado para um checkout seguro.</small></div></aside><div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="product-modal" id="productModal" aria-hidden="true"><div class="modal-card"><button class="close-button" id="modalClose" aria-label="Fechar detalhes">×</button><div class="modal-art" id="modalArt"></div><div class="modal-content"><p class="eyebrow" id="modalCategory"></p><h2 id="modalName"></h2><p id="modalDescription"></p><div class="modal-bottom"><strong id="modalPrice"></strong><button class="primary-button" id="modalAdd">Adicionar ao carrinho <span>+</span></button></div></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <footer class="site-footer"><a class="brand" href="#inicio"><span class="brand-mark">r</span><span>reyzim<span class="brand-dot">.</span></span></a><p>Objetos que contam histórias.</p><span>© 2026 Reyzim Studio</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
